@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeeLab - Tienda de Camisetas</title>
+    <style>
+        :root {
+            --primary-color: #2c4c3b;
+            --accent-color: #558b2f;
+            --text-color: #333;
+            --bg-color: #f4f4f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        #btn-ver-compra {
+            background-color: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        #btn-ver-compra:hover {
+            background-color: #e0e0e0;
+        }
+
+        #contenedor-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card-producto {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-img-container {
+            position: relative;
+            background-color: #fff;
+            padding: 20px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .badge.nuevo { background-color: #FF5722; }
+        .badge.retro { background-color: #3F51B5; }
+        .badge.edicion-especial { background-color: #E91E63; }
+        .badge.premium { background-color: #9C27B0; }
+
+        .card-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-info h3 {
+            color: var(--text-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .descripcion {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            flex-grow: 1; 
+        }
+
+        .precio {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .selector-container {
+            margin-bottom: 15px;
+        }
+
+        .selector-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .tallas-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-talla {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-talla:hover {
+            border-color: var(--primary-color);
+        }
+
+        .btn-talla.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .colores-list {
+            display: flex;
+            gap: 10px;
+        }
+
+        .circulo-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: inset 0 0 2px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .circulo-color:hover {
+            transform: scale(1.1);
+        }
+
+        .circulo-color.selected {
+            border: 2px solid var(--primary-color);
+            padding: 2px;
+            background-clip: content-box;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-add:hover {
+            background-color: #33691e;
+        }
+    </style>
+</head>
+
+<body onload="init()">
+
+    <header>
+        <h1>TeeLab</h1>
+        <p>Arte para llevar puesto</p>
+        <button id="btn-ver-compra">COMPRAR / VER CARRITO</button>
+    </header>
+
+    <main id="contenedor-productos">
+    </main>
+
+    <script>
+        const productosJSON = `[
+          {
+            "id": "TSH01",
+            "nombre": "MACACARENA",
+            "descripcion": "Quan balles sense vergonya i el ritme et domina.",
+            "precioBase": 19.95,
+            "tallas": ["S", "M", "L", "XL"],
+            "colores": ["blanco", "negro", "mostaza"],
+            "imagenes": {
+              "blanco": "img/MACACARENA.png",
+              "negro": "img/MACACARENA_BLACK.png",
+              "mostaza": "img/MACACARENA.png"
+            },
+            "tags": ["nuevo"]
+          },
+          {
+            "id": "TSH02",
+            "nombre": "NINETIES MODE",
+            "descripcion": "Un homenatge pixelat als anys 90.",
+            "precioBase": 21.50,
+            "tallas": ["S", "M", "L", "XL", "XXL"],
+            "colores": ["gris", "negro"],
+            "imagenes": {
+              "gris": "img/NINETIES.png",
+              "negro": "img/NINETIES_BLACK.png"
+            },
+            "tags": ["retro"]
+          },
+          {
+            "id": "TSH03",
+            "nombre": "RESERVOIR INVADERS",
+            "descripcion": "Quan Tarantino coneix els videojocs clàssics.",
+            "precioBase": 22.90,
+            "tallas": ["M", "L", "XL"],
+            "colores": ["azul", "negro"],
+            "imagenes": {
+              "azul": "img/RESERVOIR.png",
+              "negro": "img/RESERVOIR_BLACK.png"
+            },
+            "tags": ["edicion-especial"]
+          },
+          {
+            "id": "TSH04",
+            "nombre": "VITRUVIAN CODE",
+            "descripcion": "Art, codi i proporció perfecta.",
+            "precioBase": 24.00,
+            "tallas": ["S", "M", "L", "XL"],
+            "colores": ["blanco", "negro"],
+            "imagenes": {
+              "blanco": "img/VITRUVIAN.png",
+              "negro": "img/VITRUVIAN_BLACK.png"
+            },
+            "tags": ["premium"]
+          }
+        ]`;
+    </script>
+
+    <script>
+        let carrito = [];
+
+        function init() {
+            const productos = JSON.parse(productosJSON);
+            muestraProductos(productos);
+            
+            document.getElementById('btn-ver-compra').addEventListener('click', mostrarCompra);
+        }
+
+        function muestraProductos(listadoProductos) {
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = "";
+
+            listadoProductos.forEach(producto => {
+                const ficha = crearFichaProducto(producto);
+                contenedor.appendChild(ficha);
+            });
+        }
+
+        function mostrarCompra() {
+            if (carrito.length === 0) {
+                console.log("El carrito está vacío.");
+                alert("El carrito está vacío.");
+                return;
+            }
+
+            console.log("------- TICKET DE COMPRA -------");
+            let total = 0;
+            carrito.forEach((item, index) => {
+                console.log(`${index + 1}. ${item.nombre} [Talla: ${item.talla}, Color: ${item.color}] - ${item.precio.toFixed(2)}€`);
+                total += item.precio;
+            });
+            console.log("--------------------------------");
+            console.log(`TOTAL A PAGAR: ${total.toFixed(2)}€`);
+            
+            alert(`Compra realizada. Tienes ${carrito.length} artículos. Revisa la consola (F12) para ver el detalle.`);
+        }
+
+        function crearFichaProducto(prod) {
+            const article = document.createElement('article');
+            article.classList.add('card-producto');
+
+            const imgContainer = document.createElement('div');
+            imgContainer.classList.add('card-img-container');
+            
+            const img = document.createElement('img');
+            const primeraKey = Object.keys(prod.imagenes)[0];
+            img.src = prod.imagenes[primeraKey];
+            img.alt = prod.nombre;
+            img.onerror = function() { 
+                this.onerror = null; 
+                this.src = "https://placehold.co/300x300?text=Sin+Imagen"; 
+            };
+            imgContainer.appendChild(img);
+
+            if (prod.tags && prod.tags.length > 0) {
+                const badge = document.createElement('span');
+                badge.classList.add('badge', prod.tags[0]);
+                badge.textContent = prod.tags[0].replace('-', ' ');
+                imgContainer.appendChild(badge);
+            }
+            article.appendChild(imgContainer);
+
+            const infoDiv = document.createElement('div');
+            infoDiv.classList.add('card-info');
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = prod.nombre;
+
+            const desc = document.createElement('p');
+            desc.classList.add('descripcion');
+            desc.textContent = prod.descripcion;
+
+            const precio = document.createElement('p');
+            precio.classList.add('precio');
+            precio.textContent = `${prod.precioBase.toFixed(2)}€`;
+
+            infoDiv.appendChild(titulo);
+            infoDiv.appendChild(desc);
+            infoDiv.appendChild(precio);
+
+            const divTallas = document.createElement('div');
+            divTallas.classList.add('selector-container');
+            
+            const labelTalla = document.createElement('span');
+            labelTalla.classList.add('selector-label');
+            labelTalla.textContent = "TALLA";
+            divTallas.appendChild(labelTalla);
+
+            const selectorTallas = crearSelectorTallas(prod.tallas);
+            divTallas.appendChild(selectorTallas);
+            infoDiv.appendChild(divTallas);
+
+            const divColores = document.createElement('div');
+            divColores.classList.add('selector-container');
+
+            const labelColor = document.createElement('span');
+            labelColor.classList.add('selector-label');
+            labelColor.textContent = "COLOR";
+            divColores.appendChild(labelColor);
+
+            const selectorColores = crearSelectorColores(prod.colores, img, prod.imagenes);
+            divColores.appendChild(selectorColores);
+            infoDiv.appendChild(divColores);
+
+            article.appendChild(infoDiv);
+
+            const btn = document.createElement('button');
+            btn.classList.add('btn-add');
+            btn.textContent = "Añadir al carrito";
+            
+            btn.addEventListener('click', () => {
+                const tallaSeleccionada = article.querySelector('.btn-talla.selected').textContent;
+                const colorSeleccionado = article.querySelector('.circulo-color.selected').dataset.color;
+
+                const itemCarrito = {
+                    id: prod.id,
+                    nombre: prod.nombre,
+                    precio: prod.precioBase,
+                    talla: tallaSeleccionada,
+                    color: colorSeleccionado
+                };
+
+                carrito.push(itemCarrito);
+                
+                console.log(`%c[CARRITO] Añadido: ${prod.nombre} | Talla: ${tallaSeleccionada} | Color: ${colorSeleccionado}`, 'color: green; font-weight: bold;');
+                console.log("Contenido actual del carrito:", carrito);
+            });
+
+            article.appendChild(btn);
+
+            return article;
+        }
+
+        function crearSelectorTallas(tallas) {
+            const container = document.createElement('div');
+            container.classList.add('tallas-list');
+
+            tallas.forEach((talla, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('btn-talla');
+                btn.textContent = talla;
+                
+                if (index === 0) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', (e) => {
+                    const parent = e.target.parentElement;
+                    const siblings = parent.querySelectorAll('.btn-talla');
+                    siblings.forEach(s => s.classList.remove('selected'));
+                    
+                    e.target.classList.add('selected');
+                });
+
+                container.appendChild(btn);
+            });
+            return container;
+        }
+
+        function crearSelectorColores(colores, imgElement, imagenesObj) {
+            const container = document.createElement('div');
+            container.classList.add('colores-list');
+
+            colores.forEach((color, index) => {
+                const circle = document.createElement('div');
+                circle.classList.add('circulo-color');
+                circle.dataset.color = color;
+                
+                if (index === 0) {
+                    circle.classList.add('selected');
+                }
+                
+                let cssColor = color;
+                if(color === 'mostaza') cssColor = '#E1AD01';
+                if(color === 'blanco') cssColor = '#FFFFFF';
+                if(color === 'negro') cssColor = '#000000';
+                if(color === 'gris') cssColor = '#808080';
+                if(color === 'beige') cssColor = '#F5F5DC';
+                if(color === 'azul') cssColor = '#1E3A8A';
+                
+                circle.style.backgroundColor = cssColor;
+                if(color === 'blanco' || color === 'beige') circle.style.border = '1px solid #ccc';
+
+                circle.addEventListener('click', (e) => {
+                    const parent = e.target.parentElement;
+                    parent.querySelectorAll('.circulo-color').forEach(c => c.classList.remove('selected'));
+                    e.target.classList.add('selected');
+
+                    if (imagenesObj[color]) {
+                        imgElement.style.opacity = '0.5';
+                        setTimeout(() => {
+                            imgElement.src = imagenesObj[color];
+                            imgElement.style.opacity = '1';
+                        }, 150);
+                    }
+                });
+
+                container.appendChild(circle);
+            });
+
+            return container;
+        }
+    </script>
+</body>
+</html>
